@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # Base de datos vectorial Chroma
+  chroma-server:
+    image: chromadb/chroma:latest
+    container_name: chroma_server
+    ports:
+      - "8000:8000"
+    environment:
+      - CHROMA_HOST=0.0.0.0
+      - CHROMA_PORT=8000
+      - CHROMA_CORS_ALLOW_ORIGINS=["*"]
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - rag-network
+    # healthcheck temporalmente deshabilitado para evitar problemas de dependencias
+    # healthcheck:
+    #   test: ["CMD-SHELL", "nc -z localhost 8000 || exit 1"] 
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 5
+    #   start_period: 20s
+
+  # Aplicación RAG principal
+  rag-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag_langchain_app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - CHROMA_HOST=chroma-server
+      - CHROMA_PORT=8000
+    volumes:
+      # Montar el directorio RESOURCES para acceso a PDFs
+      - ./RESOURCES:/app/RESOURCES:ro
+      # Montar archivo .env si existe
+      - ./.env:/app/.env:ro
+    stdin_open: true    # Equivalente a -i (interactivo)
+    tty: true          # Equivalente a -t (TTY)
+    restart: unless-stopped
+    depends_on:
+      - chroma-server
+    networks:
+      - rag-network
+
+networks:
+  rag-network:
+    driver: bridge
+
+# Volúmenes para persistencia de datos
+volumes:
+  chroma_data:
+    driver: local

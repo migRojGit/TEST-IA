@@ -1,0 +1,94 @@
+# ===============================================
+# .dockerignore para aplicación RAG
+# Solo excluir archivos que NO necesita el contenedor
+# ===============================================
+
+# Archivos de Python innecesarios
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Entornos virtuales (no necesarios en contenedor)
+venv/
+ENV/
+env/
+.venv/
+
+# Archivos de configuración local sensibles
+.env.local
+.env.*.local
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Logs locales
+*.log
+logs/
+
+# Base de datos local de Chroma (usamos servidor)
+chroma_db/
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Documentación (no necesaria en el contenedor)
+*.md
+README_*.md
+INSTRUCCIONES_*.md
+
+# Git
+.git/
+.gitignore
+
+# Docker (archivos de configuración, no necesarios dentro del contenedor)
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# Archivos de test (si los hubiera)
+tests/
+test_*.py
+*_test.py
+
+# Archivos temporales
+tmp/
+temp/
+.cache/
+
+# Archivos específicos del proyecto que no necesita el contenedor
+*.pdf.bak
+*.backup
+
+# IMPORTANTE: NO excluir estos archivos necesarios:
+# - src/ (código fuente)
+# - main.py (punto de entrada)
+# - requirements.txt (dependencias)
+# - RESOURCES/ (archivos PDF)
+# - .env (configuración - se monta como volumen)
